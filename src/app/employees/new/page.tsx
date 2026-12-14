@@ -12,24 +12,20 @@ export default function AddNewEmployeePage() {
   const router = useRouter();
   const { employees, saveEmployee } = useStore();
 
-  const [employeeCode, setEmployeeCode] = useState("");
   const [name, setName] = useState("");
   const [telephone, setTelephone] = useState("");
   const [address, setAddress] = useState("");
   const [baseSalary, setBaseSalary] = useState("");
   const [status, setStatus] = useState<EmployeeStatus>("active");
   const [joiningDate, setJoiningDate] = useState("");
-  const [department, setDepartment] = useState("General");
-  const [role, setRole] = useState("Staff");
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
       setJoiningDate(getTodayDateString());
-      setEmployeeCode(`EMP-${101 + employees.length}`);
     });
     return () => cancelAnimationFrame(id);
-  }, [employees.length]);
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -38,12 +34,12 @@ export default function AddNewEmployeePage() {
     setIsSaving(true);
     try {
       await saveEmployee({
-        employeeCode: employeeCode.trim() || `EMP-${101 + employees.length}`,
+        employeeCode: `EMP-${101 + employees.length}`,
         name: name.trim(),
         telephone: telephone.trim(),
         address: address.trim(),
-        department: department.trim() || "General",
-        role: role.trim() || "Staff",
+        department: "General",
+        role: "Staff",
         baseSalary: Math.max(0, Number(baseSalary) || 0),
         joiningDate: joiningDate || getTodayDateString(),
         status,
@@ -168,45 +164,6 @@ export default function AddNewEmployeePage() {
                   value={joiningDate}
                   onChange={(e) => setJoiningDate(e.target.value)}
                   className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4 sm:grid-cols-3">
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">
-                  Employee Code
-                </label>
-                <input
-                  type="text"
-                  value={employeeCode}
-                  onChange={(e) => setEmployeeCode(e.target.value)}
-                  placeholder="EMP-105"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">
-                  Department
-                </label>
-                <input
-                  type="text"
-                  value={department}
-                  onChange={(e) => setDepartment(e.target.value)}
-                  placeholder="General"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">
-                  Role / Designation
-                </label>
-                <input
-                  type="text"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  placeholder="Staff"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
